@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import * as rankingService from '../services/ranking.service';
+import * as rankingService from '../services/ranking.service.js';
 
 export async function getWeeklyRankingController(_req: Request, res: Response): Promise<void> {
   const query = res.locals.validatedQuery as {

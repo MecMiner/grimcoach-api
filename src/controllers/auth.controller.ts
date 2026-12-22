@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
-import { type AuthRole } from '../config/constants';
-import { ForbiddenError, UnauthorizedError } from '../errors/AppError';
-import { hasValidInternalApiKey } from '../middlewares/auth';
-import * as authService from '../services/auth.service';
+import { type AuthRole } from '../config/constants.js';
+import { ForbiddenError, UnauthorizedError } from '../errors/AppError.js';
+import { hasValidInternalApiKey } from '../middlewares/auth.js';
+import * as authService from '../services/auth.service.js';
 
 export async function registerController(req: Request, res: Response): Promise<void> {
   const body = req.body as {

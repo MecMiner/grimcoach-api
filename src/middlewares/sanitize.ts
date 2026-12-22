@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { AppError, BadRequestError } from '../errors/AppError';
+import { AppError, BadRequestError } from '../errors/AppError.js';
 
 const MAX_JSON_DEPTH = 12;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);

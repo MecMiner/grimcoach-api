@@ -1,5 +1,5 @@
 import mongoose, { Schema, type Document } from 'mongoose';
-import { AUTH_ROLES, type AuthRole } from '../config/constants';
+import { AUTH_ROLES, type AuthRole } from '../config/constants.js';
 
 export interface IGuardian extends Document {
   guardianId: string;

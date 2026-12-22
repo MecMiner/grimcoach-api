@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
-import { isDatabaseConnected } from '../config/database';
-import { env } from '../config/env';
-import { TooManyRequestsError } from '../errors/AppError';
-import { RateLimitBucketModel } from '../models/RateLimitBucket';
+import { isDatabaseConnected } from '../config/database.js';
+import { env } from '../config/env.js';
+import { TooManyRequestsError } from '../errors/AppError.js';
+import { RateLimitBucketModel } from '../models/RateLimitBucket.js';
 
 function hashKeySegment(raw: string): string {
   return crypto.createHash('sha256').update(raw).digest('hex').slice(0, 24);

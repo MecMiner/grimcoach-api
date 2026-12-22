@@ -1,12 +1,12 @@
 import type { NextFunction, Request, Response } from 'express';
-import { AuthRole } from '../config/constants';
-import { env } from '../config/env';
+import { AuthRole } from '../config/constants.js';
+import { env } from '../config/env.js';
 import {
   ForbiddenError,
   ServiceUnavailableError,
   UnauthorizedError,
-} from '../errors/AppError';
-import { safeCompare, verifyAccessToken } from '../utils/crypto';
+} from '../errors/AppError.js';
+import { safeCompare, verifyAccessToken } from '../utils/crypto.js';
 
 function extractBearerToken(req: Request): string | null {
   const authHeader = req.header('authorization');

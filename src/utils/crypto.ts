@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { promisify } from 'node:util';
-import { AuthRole } from '../config/constants';
-import { env } from '../config/env';
+import { AuthRole } from '../config/constants.js';
+import { env } from '../config/env.js';
 
 const scryptAsync = promisify(crypto.scrypt);
 const SCRYPT_KEY_LENGTH = 64;

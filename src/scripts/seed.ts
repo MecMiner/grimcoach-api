@@ -2,24 +2,24 @@ import {
   DEFAULT_MASCOT_CONFIG,
   DEFAULT_UNLOCKED_ITEMS,
   getIsoWeekKey,
-} from '../config/constants';
-import { connectDatabase, disconnectDatabase } from '../config/database';
-import { env } from '../config/env';
+} from '../config/constants.js';
+import { connectDatabase, disconnectDatabase } from '../config/database.js';
+import { env } from '../config/env.js';
 import {
   buildDefaultAssessmentProtocol,
   buildDefaultAssessmentVideos,
   buildDefaultPhaseCovers,
   buildDefaultShopItems,
   buildDefaultTutorialVideos,
-} from '../data/defaultCatalog';
-import { AssessmentProtocolModel } from '../models/AssessmentProtocol';
-import { ChildProfileModel } from '../models/ChildProfile';
-import { GuardianModel } from '../models/Guardian';
-import { MediaAssetModel } from '../models/MediaAsset';
-import { getSharedPackMetadataCollection } from '../models/SharedMediaModels';
-import { ShopItemModel } from '../models/ShopItem';
-import { WeeklyRankingModel } from '../models/WeeklyRanking';
-import { hashPassword } from '../utils/crypto';
+} from '../data/defaultCatalog.js';
+import { AssessmentProtocolModel } from '../models/AssessmentProtocol.js';
+import { ChildProfileModel } from '../models/ChildProfile.js';
+import { GuardianModel } from '../models/Guardian.js';
+import { MediaAssetModel } from '../models/MediaAsset.js';
+import { getSharedPackMetadataCollection } from '../models/SharedMediaModels.js';
+import { ShopItemModel } from '../models/ShopItem.js';
+import { WeeklyRankingModel } from '../models/WeeklyRanking.js';
+import { hashPassword } from '../utils/crypto.js';
 
 async function seedCatalogAndMedia(): Promise<void> {
   const shopItems = buildDefaultShopItems();

@@ -1,6 +1,6 @@
-import { PHASE_KEYS } from '../config/constants';
-import { env } from '../config/env';
-import type { ShopCategory } from '../models/ShopItem';
+import { PHASE_KEYS } from '../config/constants.js';
+import { env } from '../config/env.js';
+import type { ShopCategory } from '../models/ShopItem.js';
 
 export interface DefaultShopItem {
   id: string;

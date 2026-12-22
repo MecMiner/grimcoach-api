@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { z } from 'zod';
-import { BadRequestError } from '../errors/AppError';
+import { BadRequestError } from '../errors/AppError.js';
 
 function formatZodIssues(error: z.ZodError) {
   return error.issues.map((issue) => ({

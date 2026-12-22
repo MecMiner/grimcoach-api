@@ -1,8 +1,8 @@
 import type { Server } from 'node:http';
-import app from './app';
-import { CONTRACT_VERSION } from './config/constants';
-import { connectDatabase, disconnectDatabase } from './config/database';
-import { env } from './config/env';
+import app from './app.js';
+import { CONTRACT_VERSION } from './config/constants.js';
+import { connectDatabase, disconnectDatabase } from './config/database.js';
+import { env } from './config/env.js';
 
 let server: Server | null = null;
 

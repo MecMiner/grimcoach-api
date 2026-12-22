@@ -12,12 +12,12 @@ process.env.WEBHOOK_SECRET = 'test-webhook-secret-12345';
 process.env.INTERNAL_API_KEY = 'test-internal-api-key-12345';
 process.env.PUBLIC_MEDIA_BASE_URL = 'https://cdn.grimcoach.com/static';
 
-const { default: app } = await import('../src/app');
-const { connectDatabase, disconnectDatabase } = await import('../src/config/database');
+const { default: app } = await import('../src/app.js');
+const { connectDatabase, disconnectDatabase } = await import('../src/config/database.js');
 const {
   getSharedFaceSamplesCollection,
   getSharedPackMetadataCollection,
-} = await import('../src/models/SharedMediaModels');
+} = await import('../src/models/SharedMediaModels.js');
 
 let server: Server | undefined;
 let baseUrl = '';

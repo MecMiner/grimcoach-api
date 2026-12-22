@@ -4,7 +4,7 @@ import {
   DIFFICULTY_LEVELS,
   normalizeDifficultyLevel,
   normalizeEmotion,
-} from '../config/constants';
+} from '../config/constants.js';
 
 export const manifestQuerySchema = z.object({
   currentVersion: z.coerce.number().int().min(0).optional(),

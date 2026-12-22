@@ -1,23 +1,23 @@
 import { z } from 'zod';
-import type { AuthenticatedUser } from '../@types/express';
-import { DEFAULT_MASCOT_CONFIG, MISSION_REWARDS } from '../config/constants';
-import { AppError } from '../errors/AppError';
-import { ChildProfileModel } from '../models/ChildProfile';
-import { SyncEventModel, type SyncEventType } from '../models/SyncEvent';
+import type { AuthenticatedUser } from '../@types/express.js';
+import { DEFAULT_MASCOT_CONFIG, MISSION_REWARDS } from '../config/constants.js';
+import { AppError } from '../errors/AppError.js';
+import { ChildProfileModel } from '../models/ChildProfile.js';
+import { SyncEventModel, type SyncEventType } from '../models/SyncEvent.js';
 import {
   assessmentSchema,
   mascotConfigSchema,
   purchaseSchema,
   sessionSchema,
-} from '../schemas/profile.schema';
-import { getLatestManifestVersion } from './content.service';
+} from '../schemas/profile.schema.js';
+import { getLatestManifestVersion } from './content.service.js';
 import {
   buildServerProfileSnapshot,
   getAuthorizedProfile,
   purchaseShopItem,
   recordClinicalAssessment,
   recordGameSession,
-} from './profile.service';
+} from './profile.service.js';
 
 export interface SyncBatchEventInput {
   clientEventId: string;

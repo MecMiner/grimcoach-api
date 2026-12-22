@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import type { WebhookEventType } from '../models/MediaWebhookEvent';
-import * as webhookService from '../services/webhook.service';
+import type { WebhookEventType } from '../models/MediaWebhookEvent.js';
+import * as webhookService from '../services/webhook.service.js';
 
 export async function mediaWebhookController(req: Request, res: Response): Promise<void> {
   const body = req.body as {

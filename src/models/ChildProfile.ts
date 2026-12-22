@@ -1,5 +1,5 @@
 import mongoose, { Schema, type Document } from 'mongoose';
-import { DEFAULT_MASCOT_CONFIG, DEFAULT_UNLOCKED_ITEMS } from '../config/constants';
+import { DEFAULT_MASCOT_CONFIG, DEFAULT_UNLOCKED_ITEMS } from '../config/constants.js';
 
 export interface MascotConfig {
   bodyKey: string;

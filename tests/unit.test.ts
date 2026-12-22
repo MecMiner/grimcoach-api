@@ -5,11 +5,11 @@ process.env.NODE_ENV = 'test';
 process.env.MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/grimcoach_test';
 process.env.PUBLIC_MEDIA_BASE_URL = 'https://cdn.grimcoach.com/static';
 
-const constants = await import('../src/config/constants');
-const { serializeFaceSampleToExpressionItem } = await import('../src/services/content.service');
-const { normalizeRoundEmotions } = await import('../src/services/profile.service');
-const { appCache } = await import('../src/utils/cache');
-const cryptoUtils = await import('../src/utils/crypto');
+const constants = await import('../src/config/constants.js');
+const { serializeFaceSampleToExpressionItem } = await import('../src/services/content.service.js');
+const { normalizeRoundEmotions } = await import('../src/services/profile.service.js');
+const { appCache } = await import('../src/utils/cache.js');
+const cryptoUtils = await import('../src/utils/crypto.js');
 
 test('normalizes canonical emotions including typo supresa -> surpresa and neutro', () => {
   assert.equal(constants.CANONICAL_EMOTIONS.length, 8);

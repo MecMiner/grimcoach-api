@@ -2,11 +2,11 @@ import {
   calculatePlayerLevel,
   formatWeekLabel,
   getIsoWeekKey,
-} from '../config/constants';
-import { ForbiddenError, UnauthorizedError } from '../errors/AppError';
-import { ChildProfileModel } from '../models/ChildProfile';
-import { WeeklyRankingModel } from '../models/WeeklyRanking';
-import type { AuthenticatedUser } from '../@types/express';
+} from '../config/constants.js';
+import { ForbiddenError, UnauthorizedError } from '../errors/AppError.js';
+import { ChildProfileModel } from '../models/ChildProfile.js';
+import { WeeklyRankingModel } from '../models/WeeklyRanking.js';
+import type { AuthenticatedUser } from '../@types/express.js';
 
 export interface WeeklyRankingEntryDto {
   profileId: string;

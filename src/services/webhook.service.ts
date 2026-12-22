@@ -1,5 +1,5 @@
-import { MediaWebhookEventModel, type WebhookEventType } from '../models/MediaWebhookEvent';
-import { invalidateContentCache } from './content.service';
+import { MediaWebhookEventModel, type WebhookEventType } from '../models/MediaWebhookEvent.js';
+import { invalidateContentCache } from './content.service.js';
 
 export async function handleMediaWebhook(input: {
   event: WebhookEventType;

@@ -5,25 +5,25 @@ import {
   normalizeEmotion,
   type ContractIntensity,
   type DifficultyLevel,
-} from '../config/constants';
-import { env } from '../config/env';
+} from '../config/constants.js';
+import { env } from '../config/env.js';
 import {
   buildDefaultAssessmentProtocol,
   buildDefaultAssessmentVideos,
   buildDefaultPhaseCovers,
   buildDefaultShopItems,
   buildDefaultTutorialVideos,
-} from '../data/defaultCatalog';
-import { AssessmentProtocolModel } from '../models/AssessmentProtocol';
-import { MediaAssetModel, type IMediaAsset, type MediaPackType } from '../models/MediaAsset';
+} from '../data/defaultCatalog.js';
+import { AssessmentProtocolModel } from '../models/AssessmentProtocol.js';
+import { MediaAssetModel, type IMediaAsset, type MediaPackType } from '../models/MediaAsset.js';
 import {
   getSharedContributionsCollection,
   getSharedFaceSamplesCollection,
   getSharedPackMetadataCollection,
   type SharedFaceSampleDoc,
-} from '../models/SharedMediaModels';
-import { ShopItemModel } from '../models/ShopItem';
-import { appCache } from '../utils/cache';
+} from '../models/SharedMediaModels.js';
+import { ShopItemModel } from '../models/ShopItem.js';
+import { appCache } from '../utils/cache.js';
 
 export const CONTENT_CACHE_PREFIX = 'content:';
 

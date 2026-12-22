@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { env } from '../config/env';
+import { env } from '../config/env.js';
 
 export function requestLogger(req: Request, res: Response, next: NextFunction): void {
   if (env.IS_TEST) {

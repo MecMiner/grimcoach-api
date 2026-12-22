@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SYNC_EVENT_TYPES } from '../models/SyncEvent';
+import { SYNC_EVENT_TYPES } from '../models/SyncEvent.js';
 
 export const syncBatchEventSchema = z.object({
   clientEventId: z.string().trim().min(3).max(128),

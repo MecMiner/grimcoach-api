@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { UnauthorizedError } from '../errors/AppError';
-import * as profileService from '../services/profile.service';
+import { UnauthorizedError } from '../errors/AppError.js';
+import * as profileService from '../services/profile.service.js';
 
 export async function listProfilesController(req: Request, res: Response): Promise<void> {
   if (!req.user) throw new UnauthorizedError();

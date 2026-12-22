@@ -2,13 +2,13 @@ import { Router } from 'express';
 import {
   getWeeklyRankingController,
   submitWeeklyScoreController,
-} from '../controllers/ranking.controller';
-import { optionalAuthenticate } from '../middlewares/auth';
-import { validateBody, validateQuery } from '../middlewares/validate';
+} from '../controllers/ranking.controller.js';
+import { optionalAuthenticate } from '../middlewares/auth.js';
+import { validateBody, validateQuery } from '../middlewares/validate.js';
 import {
   submitWeeklyScoreSchema,
   weeklyRankingQuerySchema,
-} from '../schemas/ranking.schema';
+} from '../schemas/ranking.schema.js';
 
 const rankingRouter = Router();
 

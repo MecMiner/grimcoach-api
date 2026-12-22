@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
-import type { DifficultyLevel } from '../config/constants';
-import { env } from '../config/env';
-import * as contentService from '../services/content.service';
-import { computeWeakEtag } from '../utils/crypto';
+import type { DifficultyLevel } from '../config/constants.js';
+import { env } from '../config/env.js';
+import * as contentService from '../services/content.service.js';
+import { computeWeakEtag } from '../utils/crypto.js';
 
 function sendCacheableJson(req: Request, res: Response, payload: unknown): void {
   const etag = computeWeakEtag(payload);

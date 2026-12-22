@@ -1,5 +1,5 @@
 import mongoose, { Schema, type Document } from 'mongoose';
-import { DEVICE_PLATFORMS, type DevicePlatform } from '../config/constants';
+import { DEVICE_PLATFORMS, type DevicePlatform } from '../config/constants.js';
 
 export interface IRefreshToken extends Document {
   tokenHash: string;

@@ -1,5 +1,5 @@
 import mongoose, { Schema, type Document } from 'mongoose';
-import { DEVICE_PLATFORMS, DIFFICULTY_LEVELS, type DevicePlatform, type DifficultyLevel } from '../config/constants';
+import { DEVICE_PLATFORMS, DIFFICULTY_LEVELS, type DevicePlatform, type DifficultyLevel } from '../config/constants.js';
 
 export interface IGameSession extends Document {
   clientEventId: string;

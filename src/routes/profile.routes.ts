@@ -10,10 +10,10 @@ import {
   listSessionsController,
   purchaseItemController,
   updateProfileController,
-} from '../controllers/profile.controller';
-import { authenticate } from '../middlewares/auth';
-import { createDistributedRateLimiter, getClientIp } from '../middlewares/distributedRateLimit';
-import { validateBody, validateParams } from '../middlewares/validate';
+} from '../controllers/profile.controller.js';
+import { authenticate } from '../middlewares/auth.js';
+import { createDistributedRateLimiter, getClientIp } from '../middlewares/distributedRateLimit.js';
+import { validateBody, validateParams } from '../middlewares/validate.js';
 import {
   assessmentSchema,
   createProfileSchema,
@@ -22,7 +22,7 @@ import {
   purchaseSchema,
   sessionSchema,
   updateProfileSchema,
-} from '../schemas/profile.schema';
+} from '../schemas/profile.schema.js';
 
 const profileRouter = Router();
 

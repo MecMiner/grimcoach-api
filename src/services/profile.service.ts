@@ -1,4 +1,4 @@
-import type { AuthenticatedUser } from '../@types/express';
+import type { AuthenticatedUser } from '../@types/express.js';
 import {
   calculatePlayerLevel,
   DEFAULT_MASCOT_CONFIG,
@@ -6,27 +6,27 @@ import {
   getIsoWeekKey,
   normalizeDifficultyLevel,
   normalizeEmotion,
-} from '../config/constants';
-import { buildDefaultShopItems } from '../data/defaultCatalog';
+} from '../config/constants.js';
+import { buildDefaultShopItems } from '../data/defaultCatalog.js';
 import {
   BadRequestError,
   ConflictError,
   ForbiddenError,
   NotFoundError,
-} from '../errors/AppError';
-import { AssessmentProtocolModel } from '../models/AssessmentProtocol';
+} from '../errors/AppError.js';
+import { AssessmentProtocolModel } from '../models/AssessmentProtocol.js';
 import {
   ChildProfileModel,
   type IChildProfile,
   type MascotConfig,
-} from '../models/ChildProfile';
-import { ClinicalAssessmentModel } from '../models/ClinicalAssessment';
-import { GameSessionModel } from '../models/GameSession';
-import { ShopItemModel } from '../models/ShopItem';
-import { SyncEventModel } from '../models/SyncEvent';
-import { WeeklyRankingModel } from '../models/WeeklyRanking';
-import { generateAccessCode, generatePrefixedId } from '../utils/crypto';
-import { serializeLinkedProfileSummary } from './auth.service';
+} from '../models/ChildProfile.js';
+import { ClinicalAssessmentModel } from '../models/ClinicalAssessment.js';
+import { GameSessionModel } from '../models/GameSession.js';
+import { ShopItemModel } from '../models/ShopItem.js';
+import { SyncEventModel } from '../models/SyncEvent.js';
+import { WeeklyRankingModel } from '../models/WeeklyRanking.js';
+import { generateAccessCode, generatePrefixedId } from '../utils/crypto.js';
+import { serializeLinkedProfileSummary } from './auth.service.js';
 
 const EMOTION_ROUND_KEYS = [
   'emotion1',

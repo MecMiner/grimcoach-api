@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AUTH_ROLES, DEVICE_PLATFORMS } from '../config/constants';
+import { AUTH_ROLES, DEVICE_PLATFORMS } from '../config/constants.js';
 
 export const deviceInfoSchema = z
   .object({

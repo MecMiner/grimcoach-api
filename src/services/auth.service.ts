@@ -1,10 +1,10 @@
 import crypto from 'node:crypto';
-import { type AuthRole, type DevicePlatform } from '../config/constants';
-import { env } from '../config/env';
-import { ConflictError, NotFoundError, UnauthorizedError } from '../errors/AppError';
-import { ChildProfileModel, type IChildProfile } from '../models/ChildProfile';
-import { GuardianModel, type IGuardian } from '../models/Guardian';
-import { RefreshTokenModel } from '../models/RefreshToken';
+import { type AuthRole, type DevicePlatform } from '../config/constants.js';
+import { env } from '../config/env.js';
+import { ConflictError, NotFoundError, UnauthorizedError } from '../errors/AppError.js';
+import { ChildProfileModel, type IChildProfile } from '../models/ChildProfile.js';
+import { GuardianModel, type IGuardian } from '../models/Guardian.js';
+import { RefreshTokenModel } from '../models/RefreshToken.js';
 import {
   generatePrefixedId,
   generateRefreshToken,
@@ -12,7 +12,7 @@ import {
   hashToken,
   signAccessToken,
   verifyPassword,
-} from '../utils/crypto';
+} from '../utils/crypto.js';
 
 export interface LinkedProfileSummary {
   id: string;

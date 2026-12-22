@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { UnauthorizedError } from '../errors/AppError';
-import * as syncService from '../services/sync.service';
+import { UnauthorizedError } from '../errors/AppError.js';
+import * as syncService from '../services/sync.service.js';
 
 export async function syncBatchController(req: Request, res: Response): Promise<void> {
   if (!req.user) throw new UnauthorizedError();

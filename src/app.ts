@@ -1,18 +1,18 @@
 import cors from 'cors';
 import express from 'express';
-import { CONTRACT_VERSION } from './config/constants';
-import { connectDatabase, pingDatabase } from './config/database';
-import { env } from './config/env';
-import { errorHandler, notFoundHandler } from './middlewares/errorHandler';
-import { requestLogger } from './middlewares/requestLogger';
-import { requireJsonContentType, sanitizeRequestInput } from './middlewares/sanitize';
+import { CONTRACT_VERSION } from './config/constants.js';
+import { connectDatabase, pingDatabase } from './config/database.js';
+import { env } from './config/env.js';
+import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
+import { requestLogger } from './middlewares/requestLogger.js';
+import { requireJsonContentType, sanitizeRequestInput } from './middlewares/sanitize.js';
 import {
   buildCorsOptions,
   createRateLimiter,
   noStoreCache,
   securityHeaders,
-} from './middlewares/security';
-import apiRouter from './routes';
+} from './middlewares/security.js';
+import apiRouter from './routes/index.js';
 
 const app = express();
 

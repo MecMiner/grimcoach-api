@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { env } from '../config/env';
+import { env } from '../config/env.js';
 import {
   loginController,
   logoutController,
@@ -7,18 +7,18 @@ import {
   refreshController,
   registerController,
   updateMeController,
-} from '../controllers/auth.controller';
-import { authenticate, optionalAuthenticate } from '../middlewares/auth';
-import { createDistributedRateLimiter, getClientIp } from '../middlewares/distributedRateLimit';
-import { createRateLimiter } from '../middlewares/security';
-import { validateBody } from '../middlewares/validate';
+} from '../controllers/auth.controller.js';
+import { authenticate, optionalAuthenticate } from '../middlewares/auth.js';
+import { createDistributedRateLimiter, getClientIp } from '../middlewares/distributedRateLimit.js';
+import { createRateLimiter } from '../middlewares/security.js';
+import { validateBody } from '../middlewares/validate.js';
 import {
   loginSchema,
   logoutSchema,
   refreshSchema,
   registerSchema,
   updateMeSchema,
-} from '../schemas/auth.schema';
+} from '../schemas/auth.schema.js';
 
 const authRouter = Router();
 

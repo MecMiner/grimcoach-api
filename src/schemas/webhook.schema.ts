@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { WEBHOOK_EVENT_TYPES } from '../models/MediaWebhookEvent';
+import { WEBHOOK_EVENT_TYPES } from '../models/MediaWebhookEvent.js';
 
 export const mediaWebhookSchema = z.object({
   event: z.enum(WEBHOOK_EVENT_TYPES),

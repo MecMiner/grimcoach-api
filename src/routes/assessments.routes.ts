@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { getAssessmentProtocolController } from '../controllers/content.controller';
-import { validateQuery } from '../middlewares/validate';
-import { mediaPackQuerySchema } from '../schemas/content.schema';
+import { getAssessmentProtocolController } from '../controllers/content.controller.js';
+import { validateQuery } from '../middlewares/validate.js';
+import { mediaPackQuerySchema } from '../schemas/content.schema.js';
 
 const assessmentsRouter = Router();
 

@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { mediaWebhookController } from '../controllers/webhook.controller';
-import { verifyWebhookSecret } from '../middlewares/auth';
-import { createDistributedRateLimiter } from '../middlewares/distributedRateLimit';
-import { validateBody } from '../middlewares/validate';
-import { mediaWebhookSchema } from '../schemas/webhook.schema';
+import { mediaWebhookController } from '../controllers/webhook.controller.js';
+import { verifyWebhookSecret } from '../middlewares/auth.js';
+import { createDistributedRateLimiter } from '../middlewares/distributedRateLimit.js';
+import { validateBody } from '../middlewares/validate.js';
+import { mediaWebhookSchema } from '../schemas/webhook.schema.js';
 
 const webhookRouter = Router();
 

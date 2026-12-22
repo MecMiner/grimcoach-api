@@ -5,10 +5,10 @@ import {
   getMediaOverviewController,
   getPhaseCoversController,
   getTutorialVideosController,
-} from '../controllers/content.controller';
-import { authenticate, requireRole } from '../middlewares/auth';
-import { validateQuery } from '../middlewares/validate';
-import { expressionsQuerySchema, mediaPackQuerySchema } from '../schemas/content.schema';
+} from '../controllers/content.controller.js';
+import { authenticate, requireRole } from '../middlewares/auth.js';
+import { validateQuery } from '../middlewares/validate.js';
+import { expressionsQuerySchema, mediaPackQuerySchema } from '../schemas/content.schema.js';
 
 const mediaRouter = Router();
 

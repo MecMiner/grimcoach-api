@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import type { CorsOptions } from 'cors';
 import type { NextFunction, Request, Response } from 'express';
-import { env } from '../config/env';
-import { TooManyRequestsError } from '../errors/AppError';
-import { getClientIp } from './distributedRateLimit';
+import { env } from '../config/env.js';
+import { TooManyRequestsError } from '../errors/AppError.js';
+import { getClientIp } from './distributedRateLimit.js';
 
 export function securityHeaders(req: Request, res: Response, next: NextFunction): void {
   const incomingId = req.header('x-request-id')?.trim();

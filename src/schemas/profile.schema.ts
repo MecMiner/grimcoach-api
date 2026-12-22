@@ -4,7 +4,7 @@ import {
   DIFFICULTY_LEVELS,
   normalizeDifficultyLevel,
   normalizeEmotion,
-} from '../config/constants';
+} from '../config/constants.js';
 
 export const mascotConfigSchema = z.object({
   bodyKey: z.string().trim().min(1).max(64).optional(),
