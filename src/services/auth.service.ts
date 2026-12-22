@@ -136,6 +136,9 @@ export async function registerGuardian(input: {
   };
 }
 
+const DUMMY_PASSWORD_HASH =
+  'scrypt$00112233445566778899aabbccddeeff$' + '0'.repeat(128);
+
 export async function loginGuardian(input: {
   email: string;
   password: string;
@@ -144,6 +147,8 @@ export async function loginGuardian(input: {
   const guardian = await GuardianModel.findOne({ email: input.email }).select('+passwordHash');
 
   if (!guardian || !guardian.active) {
+    // Executa scrypt fictício para manter tempo de resposta constante (previne enumeração de e-mail)
+    await verifyPassword(input.password, DUMMY_PASSWORD_HASH);
     throw new UnauthorizedError('E-mail ou senha inválidos.', 'INVALID_CREDENTIALS');
   }
 

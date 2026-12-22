@@ -1,4 +1,4 @@
-export const CONTRACT_VERSION = '1.3.0';
+export const CONTRACT_VERSION = '1.5.0';
 
 export const CANONICAL_EMOTIONS = [
   'alegria',

@@ -3,7 +3,7 @@ import {
   formatWeekLabel,
   getIsoWeekKey,
 } from '../config/constants';
-import { ForbiddenError } from '../errors/AppError';
+import { ForbiddenError, UnauthorizedError } from '../errors/AppError';
 import { ChildProfileModel } from '../models/ChildProfile';
 import { WeeklyRankingModel } from '../models/WeeklyRanking';
 import type { AuthenticatedUser } from '../@types/express';
@@ -107,6 +107,13 @@ export async function upsertWeeklyRankingEntry(input: {
 }) {
   const weekKey = input.weekKey || getIsoWeekKey();
   const profile = await ChildProfileModel.findOne({ id: input.profileId }).lean();
+
+  if (!profile && !input.user) {
+    throw new UnauthorizedError(
+      'Autenticação obrigatória para enviar pontuação de um perfil não registrado.',
+      'RANKING_AUTH_REQUIRED'
+    );
+  }
 
   if (profile) {
     if (input.user) {

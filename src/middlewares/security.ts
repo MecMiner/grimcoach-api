@@ -3,6 +3,7 @@ import type { CorsOptions } from 'cors';
 import type { NextFunction, Request, Response } from 'express';
 import { env } from '../config/env';
 import { TooManyRequestsError } from '../errors/AppError';
+import { getClientIp } from './distributedRateLimit';
 
 export function securityHeaders(req: Request, res: Response, next: NextFunction): void {
   const incomingId = req.header('x-request-id')?.trim();
@@ -17,11 +18,21 @@ export function securityHeaders(req: Request, res: Response, next: NextFunction)
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-site');
+  res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
   if (env.IS_PRODUCTION) {
-    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   }
 
+  next();
+}
+
+export function noStoreCache(_req: Request, res: Response, next: NextFunction): void {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
   next();
 }
 
@@ -90,7 +101,7 @@ export function createRateLimiter(options: {
       }
     }
 
-    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    const clientIp = getClientIp(req);
     const key = `${options.keyPrefix}:${clientIp}`;
     let bucket = buckets.get(key);
 

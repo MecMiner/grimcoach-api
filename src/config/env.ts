@@ -67,11 +67,31 @@ if (isProduction) {
     console.error('❌ Em produção, JWT_REFRESH_SECRET é obrigatória e deve ter pelo menos 32 caracteres.');
     process.exit(1);
   }
+  if (raw.JWT_ACCESS_SECRET === raw.JWT_REFRESH_SECRET) {
+    console.error('❌ Em produção, JWT_ACCESS_SECRET e JWT_REFRESH_SECRET devem ser chaves distintas.');
+    process.exit(1);
+  }
 }
 
 const corsOrigins = raw.CORS_ALLOWED_ORIGINS.split(',')
   .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
+if (isProduction) {
+  if (corsOrigins.includes('*')) {
+    console.error('❌ Em produção, CORS_ALLOWED_ORIGINS não pode conter wildcard (*).');
+    process.exit(1);
+  }
+  if (!raw.INTERNAL_API_KEY) {
+    console.warn('⚠️  [Segurança] INTERNAL_API_KEY não configurada em produção — cadastro de especialistas via Portal Web ficará bloqueado.');
+  }
+  if (!raw.WEBHOOK_SECRET) {
+    console.warn('⚠️  [Segurança] WEBHOOK_SECRET não configurada em produção — POST /api/webhooks/media retornará 503.');
+  }
+  if (!/^https:\/\//i.test(raw.PUBLIC_MEDIA_BASE_URL)) {
+    console.warn('⚠️  [Produção] PUBLIC_MEDIA_BASE_URL não usa HTTPS — o App Mobile em release aceita apenas URLs https://.');
+  }
+}
 
 export const env = {
   ...raw,

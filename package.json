@@ -1,6 +1,9 @@
 {
   "name": "grimcoach-api",
-  "version": "1.3.0",
+  "version": "1.5.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "description": "API Principal do ecossistema GrimCoach (Auth, Perfis, Manifest de Mídias, Loja, Avaliações Clínicas, Telemetria, Ranking e Sync Offline-First).",
   "keywords": [
     "tea",

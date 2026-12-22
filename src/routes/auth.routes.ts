@@ -9,6 +9,7 @@ import {
   updateMeController,
 } from '../controllers/auth.controller';
 import { authenticate, optionalAuthenticate } from '../middlewares/auth';
+import { createDistributedRateLimiter, getClientIp } from '../middlewares/distributedRateLimit';
 import { createRateLimiter } from '../middlewares/security';
 import { validateBody } from '../middlewares/validate';
 import {
@@ -21,15 +22,58 @@ import {
 
 const authRouter = Router();
 
-const authRateLimit = createRateLimiter({
+// L1 em memória (proteção instantânea contra rajadas)
+const authMemoryLimit = createRateLimiter({
   windowMs: env.RATE_LIMIT_WINDOW_MS,
   max: env.AUTH_RATE_LIMIT_MAX,
   keyPrefix: 'auth',
 });
 
-authRouter.post('/register', authRateLimit, optionalAuthenticate, validateBody(registerSchema), registerController);
-authRouter.post('/login', authRateLimit, validateBody(loginSchema), loginController);
-authRouter.post('/refresh', authRateLimit, validateBody(refreshSchema), refreshController);
+// L2 distribuído no MongoDB (persiste entre instâncias Vercel Serverless)
+const loginDistributedLimit = createDistributedRateLimiter({
+  keyPrefix: 'rl_login',
+  windowSeconds: 15 * 60,
+  max: 15,
+  keyExtractor: (req) => {
+    const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    return `${getClientIp(req)}:${email}`;
+  },
+});
+
+const registerDistributedLimit = createDistributedRateLimiter({
+  keyPrefix: 'rl_register',
+  windowSeconds: 60 * 60,
+  max: 12,
+});
+
+const refreshDistributedLimit = createDistributedRateLimiter({
+  keyPrefix: 'rl_refresh',
+  windowSeconds: 15 * 60,
+  max: 40,
+});
+
+authRouter.post(
+  '/register',
+  authMemoryLimit,
+  registerDistributedLimit,
+  optionalAuthenticate,
+  validateBody(registerSchema),
+  registerController
+);
+authRouter.post(
+  '/login',
+  authMemoryLimit,
+  validateBody(loginSchema),
+  loginDistributedLimit,
+  loginController
+);
+authRouter.post(
+  '/refresh',
+  authMemoryLimit,
+  refreshDistributedLimit,
+  validateBody(refreshSchema),
+  refreshController
+);
 authRouter.post('/logout', optionalAuthenticate, validateBody(logoutSchema), logoutController);
 authRouter.get('/me', authenticate, meController);
 authRouter.patch('/me', authenticate, validateBody(updateMeSchema), updateMeController);

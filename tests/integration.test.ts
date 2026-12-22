@@ -512,3 +512,73 @@ test('POST /api/webhooks/media validates X-Webhook-Secret and invalidates conten
   assert.equal(ok.data.event, 'VIDEO_PROCESSED');
   assert.ok(ok.data.clearedCacheEntries >= 1);
 });
+
+test('Security hardening: headers, robots.txt, no-store, NoSQL injection, CSRF 415 & ranking auth', async () => {
+  // Raiz minimalista e robots.txt
+  const root = await requestJson('/');
+  assert.equal(root.status, 200);
+  assert.equal(root.data.service, 'grimcoach-api');
+  assert.equal(root.data.contractVersion, '1.5.0');
+  assert.equal(root.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(root.headers.get('x-frame-options'), 'DENY');
+  assert.equal(root.headers.get('x-robots-tag'), 'noindex, nofollow');
+  assert.match(root.headers.get('content-security-policy') || '', /default-src 'none'/);
+
+  const robotsRes = await fetch(`${baseUrl}/robots.txt`);
+  assert.equal(robotsRes.status, 200);
+  assert.match(await robotsRes.text(), /Disallow: \//);
+
+  // Bloqueio de NoSQL Injection ($ne)
+  const nosql = await requestJson('/api/auth/login', {
+    method: 'POST',
+    body: { email: { $ne: null }, password: '123' },
+  });
+  assert.equal(nosql.status, 400);
+  assert.equal(nosql.data.code, 'UNSAFE_INPUT_KEY');
+  assert.match(nosql.headers.get('cache-control') || '', /no-store/);
+
+  // Bloqueio de Prototype Pollution (__proto__) via JSON bruto
+  const protoRes = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{"email":"a@b.com","password":"123","__proto__":{"isAdmin":true}}',
+  });
+  const protoData = await protoRes.json();
+  assert.equal(protoRes.status, 400);
+  assert.equal(protoData.code, 'UNSAFE_INPUT_KEY');
+
+  // Bloqueio de JSON excessivamente aninhado (DoS)
+  let nested: Record<string, unknown> = { leaf: true };
+  for (let i = 0; i < 15; i += 1) {
+    nested = { child: nested };
+  }
+  const deep = await requestJson('/api/auth/login', {
+    method: 'POST',
+    body: nested,
+  });
+  assert.equal(deep.status, 400);
+  assert.equal(deep.data.code, 'PAYLOAD_TOO_DEEP');
+
+  // Bloqueio de CSRF por Content-Type não JSON (text/plain)
+  const csrfRes = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: '{"email":"a@b.com","password":"123"}',
+  });
+  const csrfData = await csrfRes.json();
+  assert.equal(csrfRes.status, 415);
+  assert.equal(csrfData.code, 'UNSUPPORTED_MEDIA_TYPE');
+
+  // Bloqueio de spam anônimo de profileId inexistente no ranking semanal
+  const fakeRank = await requestJson('/api/ranking/weekly/score', {
+    method: 'POST',
+    body: {
+      profileId: 'child_inexistente_spam',
+      nickname: 'Spammer',
+      weeklyScore: 99999,
+      weekKey: '2026-W52',
+    },
+  });
+  assert.equal(fakeRank.status, 401);
+  assert.equal(fakeRank.data.code, 'RANKING_AUTH_REQUIRED');
+});

@@ -12,6 +12,7 @@ import {
   updateProfileController,
 } from '../controllers/profile.controller';
 import { authenticate } from '../middlewares/auth';
+import { createDistributedRateLimiter, getClientIp } from '../middlewares/distributedRateLimit';
 import { validateBody, validateParams } from '../middlewares/validate';
 import {
   assessmentSchema,
@@ -27,9 +28,17 @@ const profileRouter = Router();
 
 profileRouter.use(authenticate);
 
+// Limita tentativas de adivinhação de código GRIM-XXXX (proteção contra brute-force entre instâncias)
+const linkCodeDistributedLimit = createDistributedRateLimiter({
+  keyPrefix: 'rl_profile_link',
+  windowSeconds: 15 * 60,
+  max: 10,
+  keyExtractor: (req) => `${req.user?.id ?? 'anon'}:${getClientIp(req)}`,
+});
+
 profileRouter.get('/', listProfilesController);
 profileRouter.post('/', validateBody(createProfileSchema), createProfileController);
-profileRouter.post('/link', validateBody(linkProfileSchema), linkProfileController);
+profileRouter.post('/link', linkCodeDistributedLimit, validateBody(linkProfileSchema), linkProfileController);
 
 profileRouter.get('/:profileId', validateParams(profileIdParamsSchema), getProfileController);
 profileRouter.patch(

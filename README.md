@@ -1,6 +1,6 @@
 # GrimCoach API (`grimcoach-api`)
 
-API Principal do ecossistema **GrimCoach** (Node.js + TypeScript + Express 5 + Mongoose 9 + Zod 4), alinhada à fonte única de verdade `CONTRATO_API_DADOS.md` (`v1.3.0`).
+API Principal do ecossistema **GrimCoach** (Node.js + TypeScript + Express 5 + Mongoose 9 + Zod 4), alinhada à fonte única de verdade `CONTRATO_API_DADOS.md` (`v1.5.0`).
 
 ## Responsabilidades
 
@@ -32,3 +32,14 @@ API Principal do ecossistema **GrimCoach** (Node.js + TypeScript + Express 5 + M
    npm run typecheck
    npm test
    ```
+
+## Deploy na Vercel & Segurança em Produção
+
+- Entrypoint serverless configurado em `api/index.ts` com `vercel.json` (`buildCommand: "npm run typecheck"`, headers de segurança no Edge e rewrite para `/api/index`).
+- Proteções ativas na aplicação:
+  - Sanitização recursiva contra **NoSQL Injection** (`$`-keys + validação estrita Zod v4), **Prototype Pollution** (`__proto__`/`constructor`/`prototype`) e JSON nesting DoS.
+  - Exigência de `Content-Type: application/json` em rotas de escrita (bloqueio a CSRF via formulário simples).
+  - Rate limiting em duas camadas: L1 em memória + **L2 distribuído no MongoDB** (`rate_limit_buckets` com TTL) para `/api/auth/login`, `/api/auth/register`, `/api/auth/refresh`, `/api/profiles/link` e `/api/webhooks/media`.
+  - Proteção contra enumeração de e-mail por tempo de resposta (`scrypt` constante) e rotação de `refreshToken` com detecção de reuso.
+  - `Cache-Control: no-store` padrão em rotas autenticadas/privadas e `ETag` (`304`) apenas em pacotes públicos de mídia/manifest.
+- Variáveis obrigatórias na Vercel (ver `.env.example`): `NODE_ENV=production`, `MONGO_URI`, `MONGO_DB_NAME=grimcoach`, `JWT_ACCESS_SECRET` (>= 32 chars), `JWT_REFRESH_SECRET` (>= 32 chars, distinta da anterior), `CORS_ALLOWED_ORIGINS` (sem `*`), `PUBLIC_MEDIA_BASE_URL` (HTTPS), `CDN_BASE_URL` (HTTPS), `INTERNAL_API_KEY` (igual à `MAIN_API_KEY` do `grimcoach-web`) e `WEBHOOK_SECRET` (igual à `NODE_WEBHOOK_SECRET` da `grimcoach-media-api`).
