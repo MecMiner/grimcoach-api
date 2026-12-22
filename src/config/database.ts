@@ -6,40 +6,79 @@ interface MongooseCache {
   promise: Promise<typeof mongoose> | null;
 }
 
-// Declaração no escopo global para persistir entre invocações da mesma instância serverless
 declare global {
   var mongooseCache: MongooseCache | undefined;
 }
 
-let cached: MongooseCache = global.mongooseCache || { conn: null, promise: null };
+const cached: MongooseCache = global.mongooseCache ?? { conn: null, promise: null };
 
 if (!global.mongooseCache) {
   global.mongooseCache = cached;
 }
 
+export function isDatabaseConnected(): boolean {
+  return mongoose.connection.readyState === 1;
+}
+
 export async function connectDatabase(): Promise<typeof mongoose> {
-  if (cached.conn) {
+  if (cached.conn && mongoose.connection.readyState === 1) {
     return cached.conn;
   }
 
+  if (mongoose.connection.readyState === 0) {
+    cached.conn = null;
+  }
+
   if (!cached.promise) {
-    const opts = {
-      bufferCommands: false, // Desativa buffer para falhar rápido se a conexão cair
-      maxPoolSize: 10,       // Mantém o número de conexões por container baixo
+    const opts: mongoose.ConnectOptions = {
+      dbName: env.MONGO_DB_NAME,
+      bufferCommands: false,
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: env.MONGO_TIMEOUT_MS,
+      socketTimeoutMS: 20_000,
     };
 
-    cached.promise = mongoose.connect(env.MONGO_URI, opts).then((m) => {
-      console.log('✅ Conectado ao MongoDB Atlas (instância reutilizável)');
-      return m;
-    });
+    cached.promise = mongoose
+      .connect(env.MONGO_URI, opts)
+      .then((m) => {
+        if (!env.IS_TEST) {
+          console.log(`✅ Conectado ao MongoDB Atlas [db: ${env.MONGO_DB_NAME}]`);
+        }
+        return m;
+      })
+      .catch((error) => {
+        cached.promise = null;
+        cached.conn = null;
+        throw error;
+      });
   }
 
   try {
     cached.conn = await cached.promise;
-  } catch (e) {
+  } catch (error) {
     cached.promise = null;
-    throw e;
+    cached.conn = null;
+    throw error;
   }
 
   return cached.conn;
+}
+
+export async function pingDatabase(): Promise<boolean> {
+  try {
+    await connectDatabase();
+    if (!mongoose.connection.db) return false;
+    await mongoose.connection.db.admin().ping();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function disconnectDatabase(): Promise<void> {
+  cached.conn = null;
+  cached.promise = null;
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect();
+  }
 }

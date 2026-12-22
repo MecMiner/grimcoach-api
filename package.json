@@ -1,11 +1,14 @@
 {
   "name": "grimcoach-api",
-  "version": "1.0.0",
-  "description": "API voltada ao griimcoach.",
+  "version": "1.3.0",
+  "description": "API Principal do ecossistema GrimCoach (Auth, Perfis, Manifest de Mídias, Loja, Avaliações Clínicas, Telemetria, Ranking e Sync Offline-First).",
   "keywords": [
     "tea",
-    "aplicativo",
-    "mobile"
+    "grimcoach",
+    "facs",
+    "api",
+    "express",
+    "mongodb"
   ],
   "homepage": "https://github.com/MecMiner/grimcoach-api#readme",
   "bugs": {
@@ -18,10 +21,16 @@
   "license": "ISC",
   "author": "Jéferson Souza",
   "type": "module",
-  "main": "server.js",
+  "main": "dist/server.js",
   "scripts": {
-    "test": "start",
-    "dev": "tsx watch src/server.ts"
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx src/scripts/seed.ts",
+    "test:unit": "node --import tsx --test tests/unit.test.ts",
+    "test:integration": "node --import tsx --test tests/integration.test.ts",
+    "test": "node --import tsx --test tests/unit.test.ts tests/integration.test.ts"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
